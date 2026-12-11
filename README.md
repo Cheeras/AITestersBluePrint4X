@@ -37,6 +37,7 @@ A 9-day foundational series covering the essentials of AI-assisted testing.
 - [Salesforce Selenium automation framework](chapter_02_prompt_eng/RICE_POT_SeleniumAdvancedFramework/)
 - [Enterprise VWO Login Test Plan](chapter_02_prompt_eng/prompt_templates/app_vwo_testplan.md) — Comprehensive enterprise-grade test plan for the VWO login dashboard, aligned with PRD requirements
 - [Test Cases — Login & Registration](chapter_02_prompt_eng/Task1_9thAug_TestCasesCreation_UsingLocalLLMOllama/testcase.md) — Markdown-formatted test cases for login and registration flows
+- [Command Code — Install & Login Notes](chapter_02_Prompt_Eng/CommandCodeNotes.md) — How to install and log in to the Command Code CLI from the terminal on Windows and macOS
 
 #### Prompt Templates
 
@@ -790,10 +791,24 @@ python test_05_BugTraiging_Crew.prod.py --bug-id KAN-110
 
 Requires `GROQ_API_KEY` (and `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_BASE_URL` for the Jira-backed crew) in `.env` — copy from `.env.example`.
 
-## Chapter 17: AI Agents with LangChain (Todo)
+## Chapter 17: AI Agents with LangChain
 
-> 🚧 *Placeholder — coming soon.*  
-> This chapter will explore building AI agents with the LangChain framework.
+A FastAPI server that exposes a LangChain pipeline as REST endpoints — a simple, runnable starting point for LangChain-based AI agents.
+
+| File | Description |
+|---|---|
+| [LangChain API Server](chapter_10_LangChain_Project/app.py) | FastAPI app with a `prompt → LLM → output-parser` chain, health check, and `/chain/run` + `/chain/ollama` endpoints |
+
+### Run Locally
+
+```powershell
+cd chapter_10_LangChain_Project
+pip install fastapi uvicorn langchain langchain-core langchain-ollama langchain-community
+python app.py
+```
+
+- API docs: http://localhost:8000/docs
+- Defaults to `FakeListLLM` (no Ollama needed); uncomment the `ChatOllama` line and use `/chain/ollama` to run with a local model via [Ollama](https://ollama.com).
 
 ## Chapter 18: AI Agents with LangGraph (Todo)
 
